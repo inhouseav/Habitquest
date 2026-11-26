@@ -6989,6 +6989,16 @@ showTab("today");
       show("authScreen"); $("tabSignup").click();
       return;
     }
+    // 👀 Demo link (…/?demo): open a fresh copy of the Smith demo family
+    // straight away — for teachers and visitors, no sign-up needed.
+    if (u.searchParams.has("demo")) {
+      ["ftf_token", "ftf_me"].forEach((k) => { try { localStorage.removeItem(k); } catch (err) {} });
+      state.token = null;
+      u.searchParams.delete("demo"); history.replaceState(null, "", u.pathname + (u.search || ""));
+      show("authScreen");
+      $("tryDemoBtn").click();
+      return;
+    }
   } catch (err) {}
   // Opened an invite link for a *different* family than the one this phone
   // is logged in to (e.g. the Smith demo from earlier)? Log that one out so
